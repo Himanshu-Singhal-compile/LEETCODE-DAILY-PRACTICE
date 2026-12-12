@@ -1,16 +1,20 @@
 class Solution {
 public:
-    long long maxProduct(vector<int>& nums) {
-        int n= nums.size() ; 
-        sort( nums.begin() , nums.end() ,[](const auto& a , const auto& b ){
-            return abs( a) > abs( b ) ; 
-        }) ;         
+    long long maxProduct(const vector<int>& nums) {
+        int max1 = 0, max2 = 0;
 
-        long long x = nums[0] , y = nums[1] , z = nums[2] ; 
-        if( y == 0 && z == 0 )return 0 ; 
-        if( y!= 0 ){
-            return abs(x)*abs(y)*100000 ; 
+        for (int num : nums) {
+            num = abs(num);
+
+            if (max1 <= num) {
+                max2 = max1;
+                max1 = num;
+            }
+            else if (max2 <= num) {
+                max2 = num;
+            }
         }
-        return 0 ; 
+
+        return max1 * 100'000LL * max2;
     }
 };
