@@ -1,29 +1,22 @@
 class Solution {
 public:
     int mod = 1e9+7 ;
-    int dp[5001][2];
-
-    int c2( int n ){
-        if( n == 1 )return 5 ;
-
-        if(dp[n][0] != -1)return dp[n][0];
-
-        return dp[n][0] = (2LL*c3(n-1) + 3LL*c2(n-1)) % mod ;
-    }
-
-    int c3( int n ){
-        if( n == 1 )return 4 ;
-
-        if(dp[n][1] != -1)return dp[n][1];
-
-        return dp[n][1] = (2LL*c2(n-1) + 2LL*c3(n-1)) % mod ;
-    }
 
     int numOfWays(int n) {
         if( n == 1 )return 12 ;
 
-        memset(dp, -1, sizeof(dp));
+        vector<vector<int>> dp(n, vector<int>(2, 0));
 
-        return 6LL*(c2(n-1) + c3(n-1)) % mod ;
+        // Base cases
+        dp[1][0] = 5;
+        dp[1][1] = 4;
+
+        for(int i = 2; i < n; i++){
+            dp[i][0] = (2LL*dp[i-1][1] + 3LL*dp[i-1][0]) % mod;
+
+            dp[i][1] = (2LL*dp[i-1][0] + 2LL*dp[i-1][1]) % mod;
+        }
+
+        return 6LL*(dp[n-1][0] + dp[n-1][1]) % mod;
     }
 };
